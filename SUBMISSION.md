@@ -10,12 +10,29 @@
 | Frontend                | `app/static/` (plain HTML, CSS, JavaScript; Quill from a CDN)|
 | Automated tests         | `tests/` (41 pytest tests)                                   |
 | Setup and run guide     | `README.md`                                                  |
-| Design notes            | `ARCHITECTURE.md`                                            |
+| Architecture note       | `ARCHITECTURE.md`                                            |
 | Decision log            | `DECISIONS.md`                                               |
 | AI workflow note        | `AI_WORKFLOW.md`                                             |
-| Video walkthrough       | https://www.loom.com/share/caf3e2d3d26f40a4a0d117f8dcc018ba |
+| Video walkthrough       | https://www.loom.com/share/caf3e2d3d26f40a4a0d117f8dcc018ba (also in `VIDEO_URL.txt`) |
 
-Seeded users: `alice`, `bob`, `carol` (no passwords).
+Seeded users: `alice`, `bob`, `carol` (no passwords). Pick one on the login screen.
+To review sharing, log in as two users at once: one in a normal window and one in
+a private window.
+
+### Google Drive folder contents
+
+| File or folder             | What it is                                            |
+|----------------------------|-------------------------------------------------------|
+| `README.md`                | Local setup, run and test instructions                |
+| `ARCHITECTURE.md`          | Architecture note: priorities, cuts, limitations      |
+| `AI_WORKFLOW.md`           | AI workflow note                                      |
+| `SUBMISSION.md`            | This file                                             |
+| `DECISIONS.md`             | Dated decision log                                    |
+| `VIDEO_URL.txt`            | Walkthrough video URL and live URL                    |
+| `source/`                  | The full source code, ready to browse                 |
+| `collab-docs-source.zip`   | The same source code as one download                  |
+
+No screenshots are included, because the live site needs no setup.
 
 ## What works
 

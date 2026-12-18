@@ -1,0 +1,5 @@
+Walkthrough video (Loom):
+https://www.loom.com/share/caf3e2d3d26f40a4a0d117f8dcc018ba
+
+Live application:
+https://collab-docs-t070.onrender.com/
