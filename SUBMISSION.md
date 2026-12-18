@@ -12,7 +12,7 @@
 | Setup and run guide     | `README.md`                                                  |
 | Design notes            | `ARCHITECTURE.md`                                            |
 | Decision log            | `DECISIONS.md`                                               |
-| AI workflow note        | `<TO ADD>`                                                   |
+| AI workflow note        | `AI_WORKFLOW.md`                                             |
 | Video walkthrough       | `<TO ADD>`                                                   |
 
 Seeded users: `alice`, `bob`, `carol` (no passwords).

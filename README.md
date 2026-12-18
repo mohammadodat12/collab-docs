@@ -143,3 +143,4 @@ tests/             pytest tests
 - [ARCHITECTURE.md](ARCHITECTURE.md): design, priorities, what was cut, known limitations.
 - [SUBMISSION.md](SUBMISSION.md): what is included, what works, what is incomplete.
 - [DECISIONS.md](DECISIONS.md): dated log of design choices, bugs and changes.
+- [AI_WORKFLOW.md](AI_WORKFLOW.md): how AI tools were used in this project.
