@@ -109,3 +109,12 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — Not done, listed as "with more time": HTTPS-only session cookie, size limit on content saved from the editor, version check to stop silent overwrites.
 - 2026-12-19 — Test result: 41 tests pass (16 access, 11 documents, 14 upload).
 - 2026-12-19 — AI loaded the real `/login` page in headless Edge and saw the three user buttons rendered by the page's JavaScript. The document list and editor pages need a login click, so the AI still has not exercised them in a browser.
+
+## Phase 6 (deployment wrap-up)
+
+- 2026-12-19 — Me: gave the live URL, https://collab-docs-t070.onrender.com/. The AI put it into `README.md` and `SUBMISSION.md`.
+- 2026-12-19 — AI checked the whole git history (7 commits at the time, all branches, no stashes) for secrets. Method: listed every file path ever committed and searched every commit's content for database URLs with a password, Neon password prefixes, Neon host names, private keys and API key assignments. Result: nothing found. No `.env`, `.env.local`, `.neon`, database file, virtual environment or cache file was ever committed. The only secret-like string in the code is the development default for `SECRET_KEY` in `app/main.py`, which is not used in production.
+- 2026-12-19 — AI checked the GitHub repository with an anonymous request to the GitHub API: it is public.
+- 2026-12-19 — AI smoke-tested the live site with curl: login page and seeded users, 401 when not logged in, `.md` upload converted, empty file and `.pdf` rejected with the right messages, bob gets 403 before sharing, bob can edit after sharing but gets 403 on rename and share, script tag stripped. All as expected. The AI deleted its test document afterwards. A document titled "Persistence test", created by me, was left untouched.
+- 2026-12-19 — AI created the source zip with `git archive` from the final commit, so it contains only tracked files (no `.venv`, SQLite file, caches, `.env.local` or `.neon`).
+- 2026-12-19 — Still open, for me to do: confirm the `<CONFIRM>` rows in `SUBMISSION.md` by hand in a browser, add the AI workflow note and the video, push the final commit, upload the zip to Google Drive.

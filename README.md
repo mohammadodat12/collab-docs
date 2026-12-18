@@ -4,7 +4,7 @@ A lightweight collaborative document editor, in the style of a very small Google
 You can create rich-text documents, upload text files as documents, and share
 documents with other users.
 
-- **Live URL:** `<ADD LIVE URL HERE>`
+- **Live URL:** https://collab-docs-t070.onrender.com/
 - **Source:** https://github.com/mohammadodat12/collab-docs
 
 The live site runs on a free plan that goes to sleep when unused. The first page

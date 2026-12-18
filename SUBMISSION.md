@@ -4,7 +4,7 @@
 
 | Item                    | Where                                                        |
 |-------------------------|--------------------------------------------------------------|
-| Live application        | `<ADD LIVE URL HERE>` (Render free web service + Neon free Postgres) |
+| Live application        | https://collab-docs-t070.onrender.com/ (Render free web service + Neon free Postgres) |
 | Source code             | https://github.com/mohammadodat12/collab-docs                |
 | Backend                 | `app/` (FastAPI + SQLAlchemy)                                |
 | Frontend                | `app/static/` (plain HTML, CSS, JavaScript; Quill from a CDN)|
