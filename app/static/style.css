@@ -135,3 +135,5 @@ input[readonly] {
 }
 
 #share-panel { margin-top: 32px; }
+
+.row input[type="file"] { flex: 1; }

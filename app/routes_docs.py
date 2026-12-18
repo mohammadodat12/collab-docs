@@ -1,13 +1,14 @@
-"""Document endpoints: list, create, open, rename, save content, delete."""
+"""Document endpoints: list, create, upload, open, rename, save content, delete."""
 from datetime import timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.deps import get_current_user, get_db, get_document_for_user, require_owner
 from app.models import Document, Share, User
 from app.sanitize import clean_html
+from app.upload import MAX_UPLOAD_BYTES, check_extension, file_to_html, title_from_filename
 
 router = APIRouter(prefix="/api/documents")
 
@@ -75,6 +76,27 @@ def list_documents(db: Session = Depends(get_db), user: User = Depends(get_curre
 @router.post("", status_code=201)
 def create_document(body: TitleBody, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     doc = Document(title=clean_title(body.title), content="", owner_id=user.id)
+    db.add(doc)
+    db.commit()
+    return document_to_dict(doc, user, include_content=True)
+
+
+@router.post("/upload", status_code=201)
+def upload_document(file: UploadFile, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """A .txt or .md file (max 1 MB) becomes a new document owned by the uploader."""
+    filename = file.filename or ""
+    extension = check_extension(filename)
+
+    # Read one byte more than the limit: if we get it, the file is too big.
+    data = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="File is too large. The maximum size is 1 MB.")
+
+    doc = Document(
+        title=title_from_filename(filename),
+        content=file_to_html(extension, data),
+        owner_id=user.id,
+    )
     db.add(doc)
     db.commit()
     return document_to_dict(doc, user, include_content=True)

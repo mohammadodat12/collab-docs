@@ -9,7 +9,20 @@ async function api(method, url, body) {
     options.body = JSON.stringify(body);
   }
   const response = await fetch(url, options);
+  return readResponse(response);
+}
 
+// Sends one file to the backend (used for uploads). Same error handling as api().
+async function apiUpload(url, file) {
+  const form = new FormData();
+  form.append("file", file);
+  // No Content-Type header here: the browser sets the right one for a file upload.
+  const response = await fetch(url, { method: "POST", body: form });
+  return readResponse(response);
+}
+
+// Turns the server's answer into data, or throws an Error with a readable message.
+async function readResponse(response) {
   if (response.status === 401) {
     // Not logged in (or the session expired): go to the login screen.
     if (window.location.pathname !== "/login") {

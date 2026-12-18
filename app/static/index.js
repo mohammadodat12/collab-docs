@@ -1,4 +1,4 @@
-// Home page: list "My documents" and "Shared with me", create a new document, delete one.
+// Home page: list "My documents" and "Shared with me", create a new document, upload a file, delete one.
 const ownedList = document.getElementById("owned-list");
 const ownedEmpty = document.getElementById("owned-empty");
 const sharedList = document.getElementById("shared-list");
@@ -6,6 +6,8 @@ const sharedEmpty = document.getElementById("shared-empty");
 const errorBox = document.getElementById("error");
 const createForm = document.getElementById("create-form");
 const newTitle = document.getElementById("new-title");
+const uploadForm = document.getElementById("upload-form");
+const uploadFile = document.getElementById("upload-file");
 
 function showError(message) {
   errorBox.textContent = message;
@@ -79,6 +81,23 @@ createForm.addEventListener("submit", async (event) => {
   try {
     const doc = await api("POST", "/api/documents", { title: newTitle.value });
     window.location.href = "/documents/" + doc.id; // open the new document in the editor
+  } catch (err) {
+    showError(err.message);
+  }
+});
+
+// Upload: the server checks the file type and size and answers with a clear error if it is wrong.
+uploadForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearError();
+  const file = uploadFile.files[0];
+  if (!file) {
+    showError("Choose a .txt or .md file first.");
+    return;
+  }
+  try {
+    const doc = await apiUpload("/api/documents/upload", file);
+    window.location.href = "/documents/" + doc.id; // open the imported document
   } catch (err) {
     showError(err.message);
   }

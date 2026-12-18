@@ -20,6 +20,11 @@
       <input id="new-title" type="text" placeholder="Title of the new document" maxlength="200">
       <button type="submit">New document</button>
     </form>
+    <form id="upload-form" class="row">
+      <input id="upload-file" type="file" accept=".txt,.md">
+      <button type="submit" class="secondary">Upload file</button>
+    </form>
+    <p class="muted">Supported files: <strong>.txt</strong> and <strong>.md</strong>, up to 1 MB. Each uploaded file becomes a new document you can edit.</p>
     <p id="error" class="error" hidden></p>
 
     <h2>My documents</h2>

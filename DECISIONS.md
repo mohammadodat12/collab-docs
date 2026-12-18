@@ -77,3 +77,21 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — Result of `neon init`: wrote the connection strings to `.env.local`, wrote a `.neon` link file, added both to `.gitignore`, and installed a "neon-postgres" plugin for Claude Code at user level (outside this repo). No secrets are in git.
 - 2026-12-19 — AI: the app does not read `.env.local` by itself (no dotenv library). Locally it still uses SQLite unless `DATABASE_URL` is set in the shell. On Render the value is entered as an environment variable.
 - 2026-12-19 — First Postgres test: the AI ran the app locally against the Neon database and checked with curl: tables created, three users seeded, create document, save (script tag stripped), 403 for bob before sharing, share, bob opens it and sees it under "shared", delete. All worked. The test document was deleted afterwards; the three seeded users remain in the Neon database.
+- 2026-12-19 — Me: deployed the app on Render with the Neon database and reported that it is live. I filled in the Render form myself; the AI told me which values to use (the pooled `DATABASE_URL` without quotes, and Render's "Generate" button for `SECRET_KEY`).
+- 2026-12-19 — Me: I pasted a screenshot of `.env.local` into the AI chat, which showed the database password. The AI warned me not to show that file in the video or share the screenshot. The password has not been rotated.
+
+## Phase 4 (file upload, tests)
+
+- 2026-12-19 — AI: upload endpoint is `POST /api/documents/upload` (multipart form, field `file`). The new document is owned by the uploader and its title is the file name without the extension.
+- 2026-12-19 — AI: the file type is decided by the file extension only (`.txt`, `.md`, case-insensitive). The content type sent by the browser is not trusted or checked. Wrong type gives 400.
+- 2026-12-19 — AI: size limit is 1 MB (1,048,576 bytes). The server reads at most 1 MB + 1 byte and answers 413 if it got more. A file of exactly 1 MB is accepted.
+- 2026-12-19 — AI: only UTF-8 text is accepted. A file that cannot be decoded (for example a binary file renamed to `.txt`) gives 400. An empty file is accepted and creates an empty document.
+- 2026-12-19 — AI: `.txt` files: each line becomes a paragraph, with HTML special characters escaped, so text like `<b>` is shown literally. `.md` files: converted with the `markdown` package. Both then go through the same sanitizer as editor content.
+- 2026-12-19 — AI: markdown heading levels 4-6 are mapped to level 3, because the editor only offers levels 1-3.
+- 2026-12-19 — Known limitation: markdown features the editor does not support (links, code, block quotes, images, tables, horizontal rules) lose their formatting on import. Their text is kept as plain text; images are dropped.
+- 2026-12-19 — Bug found by a test: with default settings the `markdown` package merged a bullet list followed directly by a numbered list into one bullet list. Fixed by enabling its `sane_lists` extension.
+- 2026-12-19 — AI: the UI states the supported types and size next to the upload control, and the file picker is limited to `.txt,.md`. The browser does no other checking; errors come from the server and are shown in red.
+- 2026-12-19 — AI: refactored `common.js`: the response handling was pulled out of `api()` into `readResponse()` so the new `apiUpload()` can share it.
+- 2026-12-19 — Test result: 40 tests pass (16 access, 11 documents, 13 upload).
+- 2026-12-19 — AI checked in headless Edge (throwaway page) that Quill loads the converted markdown correctly: headings, bold, italic, bullet list, nested bullets, numbered list all arrive as the right formats; a `.txt` upload keeps its lines and blank line.
+- 2026-12-19 — Not tested: the upload form itself has not been used in a real browser by the AI.
