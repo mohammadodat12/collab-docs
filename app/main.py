@@ -1,0 +1,49 @@
+"""Entry point. Run with:  uvicorn app.main:app --reload"""
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
+
+from app import routes_auth
+from app.database import Base, SessionLocal, engine
+from app.seed import seed_users
+
+STATIC_DIR = Path(__file__).parent / "static"
+
+# Used to sign the session cookie. The default is for local development only;
+# production must set the SECRET_KEY environment variable.
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret-not-for-production")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Runs once at startup: create tables and the seeded users."""
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        seed_users(db)
+    finally:
+        db.close()
+    yield
+
+
+app = FastAPI(title="Collab Docs", lifespan=lifespan)
+app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
+app.include_router(routes_auth.router)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/login")
+def login_page():
+    return FileResponse(STATIC_DIR / "login.html")
+
+
+@app.get("/")
+def index_page(request: Request):
+    if "user_id" not in request.session:
+        return RedirectResponse("/login")
+    return FileResponse(STATIC_DIR / "index.html")

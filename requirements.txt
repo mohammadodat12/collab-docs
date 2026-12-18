@@ -1,0 +1,10 @@
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+sqlalchemy==2.0.59
+itsdangerous==2.2.0
+python-multipart==0.0.32
+nh3==0.3.8
+markdown==3.10.3
+psycopg2-binary==2.9.13
+pytest==9.2.0
+httpx==0.29.0

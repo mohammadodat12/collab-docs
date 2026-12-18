@@ -1,0 +1,15 @@
+# virtual environment
+.venv/
+venv/
+
+# local SQLite database
+*.db
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local secrets
+.env
