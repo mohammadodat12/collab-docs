@@ -23,11 +23,11 @@ Each requirement, and how it was checked.
 
 | # | Requirement | Status | Checked by |
 |---|-------------|--------|------------|
-| 1 | Create, rename, edit, save, reopen documents; autosave with "Saving..." / "Saved" | Works | pytest (API); autosave status by hand in the browser `<CONFIRM>` |
-| 2 | Bold, italic, underline, headings, bulleted and numbered lists; formatting survives reload | Works | pytest (stored HTML is unchanged); Quill round trip in a headless browser; by hand `<CONFIRM>` |
-| 3 | Upload `.txt` and `.md` up to 1 MB as new documents; supported types shown in the UI; other files rejected with a clear message | Works | pytest (14 upload tests); by hand `<CONFIRM>` |
+| 1 | Create, rename, edit, save, reopen documents; autosave with "Saving..." / "Saved" | Works | pytest (API); autosave status by hand in the browser |
+| 2 | Bold, italic, underline, headings, bulleted and numbered lists; formatting survives reload | Works | pytest (stored HTML is unchanged); Quill round trip in a headless browser; by hand |
+| 3 | Upload `.txt` and `.md` up to 1 MB as new documents; supported types shown in the UI; other files rejected with a clear message | Works | pytest (14 upload tests); by hand |
 | 4 | Three seeded users, login by picking a user, session in a signed cookie | Works | by hand with curl (including a forged cookie being rejected); used by every pytest test |
-| 5 | One owner per document; owner can share and remove access; shared users can view and edit only; separate "My documents" and "Shared with me" lists | Works | pytest (16 access tests); by hand `<CONFIRM>` |
+| 5 | One owner per document; owner can share and remove access; shared users can view and edit only; separate "My documents" and "Shared with me" lists | Works | pytest (16 access tests); by hand |
 | 6 | Access control on the server for every endpoint; no access gives 403 | Works | pytest |
 | 7 | Validation: empty titles, missing documents, bad uploads, sharing with an unknown user, sharing with yourself | Works | pytest |
 | 8 | Stored HTML is sanitized | Works | pytest (scripts, event handlers, `javascript:` links, images removed) |
