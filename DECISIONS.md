@@ -61,3 +61,12 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — Bug (AI's own): a scripted edit to `editor.js` failed because the text it searched for appeared twice in the file; nothing was changed by the failed edit, and it was redone with a more specific match.
 - 2026-12-19 — Test result: 27 tests pass (16 in `test_access.py`, 11 in `test_documents.py`). Two deprecation warnings come from the libraries (FastAPI telemetry import; Starlette says `httpx` for the test client is deprecated in favour of `httpx2`). Not acted on.
 - 2026-12-19 — Not tested: the sharing UI (share panel, "Shared with me" list, read-only title) has not been opened in a real browser by the AI. JS files were only syntax-checked with `node --check`.
+
+## Trial deployment (before Phase 4)
+
+- 2026-12-19 — Me: asked for a trial deployment before Phase 4, earlier than the planned Phase 6. I chose the hosts: Render free web service plus Neon free Postgres, with Python pinned to 3.10 on Render to match my local 3.10.0.
+- 2026-12-19 — AI checked the free tier limits on the providers' own sites on 2026-12-19. Render free web service: sleeps after 15 minutes without traffic, about a minute to wake, 750 instance hours per month per workspace, 512 MB RAM, may restart at any time. Neon free: 100 compute-hours and 1 GB storage per project, compute suspends after 5 minutes idle and cannot be kept on. The search did not return an official Render statement about the free disk being wiped; the app stores nothing on Render's disk (all data is in Neon), so it does not depend on that.
+- 2026-12-19 — AI: added `.python-version` containing `3.10`. Render's docs say this file may omit the patch number, while the `PYTHON_VERSION` environment variable needs a full version. Render will therefore use the latest 3.10.x, not exactly 3.10.0.
+- 2026-12-19 — AI: added `pool_pre_ping=True` to the SQLAlchemy engine, because Neon drops idle connections when it suspends and the next request would otherwise fail.
+- 2026-12-19 — AI: no `render.yaml` blueprint. The build and start commands are entered by hand in the Render dashboard, to keep the number of config files small.
+- 2026-12-19 — Not tested: the app has never been run against Postgres by the AI (no Postgres on this machine). The trial deployment is the first Postgres run.
