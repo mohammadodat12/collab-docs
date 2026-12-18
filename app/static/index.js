@@ -1,6 +1,8 @@
-// Home page: list my documents, create a new one, delete one.
+// Home page: list "My documents" and "Shared with me", create a new document, delete one.
 const ownedList = document.getElementById("owned-list");
 const ownedEmpty = document.getElementById("owned-empty");
+const sharedList = document.getElementById("shared-list");
+const sharedEmpty = document.getElementById("shared-empty");
 const errorBox = document.getElementById("error");
 const createForm = document.getElementById("create-form");
 const newTitle = document.getElementById("new-title");
@@ -14,7 +16,8 @@ function clearError() {
   errorBox.hidden = true;
 }
 
-// Builds one row of the list: a link to the document, the last-saved time, and a Delete button.
+// Builds one row of a list: a link to the document, the owner (for shared documents),
+// the last-saved time, and a Delete button (only for the owner).
 function buildRow(doc) {
   const row = document.createElement("li");
 
@@ -22,6 +25,13 @@ function buildRow(doc) {
   link.href = "/documents/" + doc.id;
   link.textContent = doc.title; // textContent, so a title can never be read as HTML
   row.appendChild(link);
+
+  if (!doc.is_owner) {
+    const owner = document.createElement("span");
+    owner.className = "muted";
+    owner.textContent = "Owner: " + doc.owner;
+    row.appendChild(owner);
+  }
 
   const time = document.createElement("span");
   time.className = "muted";
@@ -43,6 +53,8 @@ async function loadDocuments() {
     const data = await api("GET", "/api/documents");
     ownedList.replaceChildren(...data.owned.map(buildRow));
     ownedEmpty.hidden = data.owned.length > 0;
+    sharedList.replaceChildren(...data.shared.map(buildRow));
+    sharedEmpty.hidden = data.shared.length > 0;
   } catch (err) {
     showError(err.message);
   }

@@ -24,12 +24,27 @@
         <input id="title" type="text" maxlength="200" aria-label="Document title">
         <span id="save-status" class="muted">Saved</span>
       </div>
+      <p id="shared-note" class="muted" hidden></p>
       <div id="editor"></div>
+
+      <!-- Only shown to the owner of the document -->
+      <section id="share-panel" hidden>
+        <h2>Sharing</h2>
+        <p class="muted">People you share with can view and edit this document. Users: alice, bob, carol.</p>
+        <form id="share-form" class="row">
+          <input id="share-username" type="text" placeholder="Username, for example bob" aria-label="Username to share with">
+          <button type="submit">Share</button>
+        </form>
+        <p id="share-error" class="error" hidden></p>
+        <ul id="share-list" class="doc-list"></ul>
+        <p id="share-empty" class="muted" hidden>Not shared with anyone.</p>
+      </section>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
   <script src="/static/common.js"></script>
+  <script src="/static/share.js"></script>
   <script src="/static/editor.js"></script>
 </body>
 </html>

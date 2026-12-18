@@ -40,6 +40,16 @@ async function loadDocument() {
   titleInput.value = doc.title;
   savedTitle = doc.title;
 
+  if (doc.is_owner) {
+    setupSharing(docId); // the share panel, see share.js
+  } else {
+    // Shared users can edit the text but not the title. The server enforces this too.
+    titleInput.readOnly = true;
+    const note = document.getElementById("shared-note");
+    note.textContent = "Shared with you by " + doc.owner + ". You can edit the text, but only the owner can rename, share or delete.";
+    note.hidden = false;
+  }
+
   quill = new Quill("#editor", {
     theme: "snow",
     modules: {

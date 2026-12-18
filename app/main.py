@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import routes_auth, routes_docs
+from app import routes_auth, routes_docs, routes_share
 from app.database import Base, SessionLocal, engine
 from app.seed import seed_users
 
@@ -35,6 +35,7 @@ app = FastAPI(title="Collab Docs", lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
 app.include_router(routes_auth.router)
 app.include_router(routes_docs.router)
+app.include_router(routes_share.router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 

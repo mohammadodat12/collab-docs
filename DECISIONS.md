@@ -45,3 +45,19 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — AI tried to test the pages in Chrome through a browser extension; I (the author) declined to install it. Instead the AI ran Quill 2.0.3 in headless Edge on a throwaway test page (not in the repo): built a document with headings, bold, italic, underline, bullet, nested bullet and numbered lists, passed Quill's HTML through the real sanitizer, loaded the result back into Quill, and compared. All formatting survived.
 - 2026-12-19 — Bug found by that test, NOT fixed: two or more spaces in a row become one space after reload, because Quill collapses whitespace when it converts HTML back into editor content. Recorded as a known limitation.
 - 2026-12-19 — Not tested: the actual app pages (`index.html`, `editor.html`, their JS) have not been opened in a real browser by the AI. They need a manual click-through by me.
+
+## Phase 3 (sharing, access control, tests)
+
+- 2026-12-19 — Me: said "continue" after Phase 2. No changes requested. I did not ask for the double-space limitation to be fixed.
+- 2026-12-19 — AI: access is decided in one function, `can_access` in `deps.py`: the owner, or a user with a row in `shares`. Every document and share endpoint calls `get_document_for_user` first (404 if missing, 403 if no access); owner-only actions then call `require_owner`.
+- 2026-12-19 — AI: a user with no access gets 403, not 404. This follows the requirement, but it does reveal that a document id exists.
+- 2026-12-19 — AI: sharing endpoints are `GET/POST /api/documents/{id}/shares` and `DELETE /api/documents/{id}/shares/{user_id}`, all owner-only. A shared user cannot even see the list of who else has access.
+- 2026-12-19 — AI: share validation: empty username 400, unknown user 404, sharing with yourself 400, sharing twice with the same user 400.
+- 2026-12-19 — AI: the share UI is a text box for a username rather than a dropdown, so the "user does not exist" error can actually be reached from the UI. The panel lists the three usernames as a hint.
+- 2026-12-19 — AI: for a shared user the title box is read-only and the share panel is hidden. This is only for convenience; the server rejects those actions with 403 regardless.
+- 2026-12-19 — AI: added `share.js` for the share panel (one more per-page JS file).
+- 2026-12-19 — AI: tests use a temporary SQLite file, set through `DATABASE_URL` before the app is imported. Tables are dropped and recreated before every test. Each simulated user is a separate `TestClient` with its own cookies.
+- 2026-12-19 — Bug: `pytest` 9.2.0 crashed at startup on this machine (Python 3.10.0) with `AttributeError: 'NodeId' object has no attribute '_str_cache'`, even in an empty folder with no tests, so it is not caused by this project. Cause not investigated. Worked around by pinning `pytest==8.4.2`.
+- 2026-12-19 — Bug (AI's own): a scripted edit to `editor.js` failed because the text it searched for appeared twice in the file; nothing was changed by the failed edit, and it was redone with a more specific match.
+- 2026-12-19 — Test result: 27 tests pass (16 in `test_access.py`, 11 in `test_documents.py`). Two deprecation warnings come from the libraries (FastAPI telemetry import; Starlette says `httpx` for the test client is deprecated in favour of `httpx2`). Not acted on.
+- 2026-12-19 — Not tested: the sharing UI (share panel, "Shared with me" list, read-only title) has not been opened in a real browser by the AI. JS files were only syntax-checked with `node --check`.

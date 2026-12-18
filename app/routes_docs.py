@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.deps import get_current_user, get_db, get_document_for_user, require_owner
-from app.models import Document, User
+from app.models import Document, Share, User
 from app.sanitize import clean_html
 
 router = APIRouter(prefix="/api/documents")
@@ -58,7 +58,18 @@ def list_documents(db: Session = Depends(get_db), user: User = Depends(get_curre
         .order_by(Document.updated_at.desc())
         .all()
     )
-    return {"owned": [document_to_dict(d, user) for d in owned]}
+    # Documents that have a share row for me.
+    shared = (
+        db.query(Document)
+        .join(Share, Share.document_id == Document.id)
+        .filter(Share.user_id == user.id)
+        .order_by(Document.updated_at.desc())
+        .all()
+    )
+    return {
+        "owned": [document_to_dict(d, user) for d in owned],
+        "shared": [document_to_dict(d, user) for d in shared],
+    }
 
 
 @router.post("", status_code=201)

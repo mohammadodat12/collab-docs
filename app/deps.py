@@ -26,8 +26,10 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
 
 
 def can_access(doc: Document, user: User) -> bool:
-    """Can this user open and edit this document? For now: only the owner."""
-    return doc.owner_id == user.id
+    """Can this user open and edit this document? Yes if they own it or it is shared with them."""
+    if doc.owner_id == user.id:
+        return True
+    return any(share.user_id == user.id for share in doc.shares)
 
 
 def get_document_for_user(doc_id: int, db: Session, user: User) -> Document:
@@ -41,6 +43,6 @@ def get_document_for_user(doc_id: int, db: Session, user: User) -> Document:
 
 
 def require_owner(doc: Document, user: User) -> None:
-    """403 unless the user owns the document. Used for rename and delete."""
+    """403 unless the user owns the document. Used for rename, delete and sharing."""
     if doc.owner_id != user.id:
         raise HTTPException(status_code=403, detail="Only the owner can do this")
