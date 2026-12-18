@@ -4,7 +4,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -39,6 +40,18 @@ app.include_router(routes_share.router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
+@app.exception_handler(RequestValidationError)
+async def malformed_request(request: Request, exc: RequestValidationError):
+    """A request with a missing or wrongly typed field (for example an upload with no file).
+
+    FastAPI's default answer is a list of technical details. We answer with one
+    readable sentence instead, in the same {"detail": "..."} shape as every other error.
+    """
+    first = exc.errors()[0]
+    field = first["loc"][-1]
+    return JSONResponse(status_code=422, content={"detail": f"Invalid request ({field}): {first['msg']}"})
+
+
 @app.get("/login")
 def login_page():
     return FileResponse(STATIC_DIR / "login.html")
@@ -52,7 +65,7 @@ def index_page(request: Request):
 
 
 @app.get("/documents/{doc_id}")
-def editor_page(doc_id: int, request: Request):
+def editor_page(doc_id: str, request: Request):
     # This only serves the page. The page then asks the API for the document,
     # and the API is where access is checked.
     if "user_id" not in request.session:

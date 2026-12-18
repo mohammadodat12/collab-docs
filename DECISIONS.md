@@ -95,3 +95,17 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — Test result: 40 tests pass (16 access, 11 documents, 13 upload).
 - 2026-12-19 — AI checked in headless Edge (throwaway page) that Quill loads the converted markdown correctly: headings, bold, italic, bullet list, nested bullets, numbered list all arrive as the right formats; a `.txt` upload keeps its lines and blank line.
 - 2026-12-19 — Not tested: the upload form itself has not been used in a real browser by the AI.
+- 2026-12-19 — Me: changed the AI's Phase 4 choice. The AI had accepted empty files (creating an empty document). I asked for empty files to be rejected with 400 and the message "The file is empty.", with a test. Done; "empty" means zero bytes (a file containing only spaces or blank lines is still accepted).
+
+## Phase 5 (error handling, UI cleanup, documents)
+
+- 2026-12-19 — AI: added one handler for malformed requests (missing or wrongly typed fields). FastAPI's default 422 answer is a list of technical objects, which the UI showed as "Something went wrong". The handler answers with one sentence in the same `{"detail": "..."}` shape as all other errors. Status stays 422.
+- 2026-12-19 — AI: if the server cannot be reached at all, the UI now says "Cannot reach the server. Check your connection and try again." instead of the browser's "Failed to fetch".
+- 2026-12-19 — AI: when an autosave fails, the status shows "Not saved" in red and the error says the next change will try again. There is no automatic retry timer.
+- 2026-12-19 — Bug (AI's own, found while reading the code, not seen in use): after a failed autosave, a successful rename would have switched the status back to "Saved" although the text was not saved. Fixed by keeping the text's status separately from the rename.
+- 2026-12-19 — AI: an address like `/documents/abc` now shows "Document not found" in the page instead of a raw JSON error.
+- 2026-12-19 — AI: wrote `README.md`, `ARCHITECTURE.md` and `SUBMISSION.md`. The live URL is a placeholder because I did not give the AI the URL. `SUBMISSION.md` has `<CONFIRM>` markers where a manual browser check by me is claimed, and `<TO ADD>` markers for the AI workflow note and the video.
+- 2026-12-19 — AI: `ARCHITECTURE.md` lists the known limitations, including last-save-wins as instructed before Phase 1.
+- 2026-12-19 — Not done, listed as "with more time": HTTPS-only session cookie, size limit on content saved from the editor, version check to stop silent overwrites.
+- 2026-12-19 — Test result: 41 tests pass (16 access, 11 documents, 14 upload).
+- 2026-12-19 — AI loaded the real `/login` page in headless Edge and saw the three user buttons rendered by the page's JavaScript. The document list and editor pages need a login click, so the AI still has not exercised them in a browser.

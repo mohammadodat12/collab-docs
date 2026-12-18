@@ -8,8 +8,7 @@ async function api(method, url, body) {
     options.headers["Content-Type"] = "application/json";
     options.body = JSON.stringify(body);
   }
-  const response = await fetch(url, options);
-  return readResponse(response);
+  return send(url, options);
 }
 
 // Sends one file to the backend (used for uploads). Same error handling as api().
@@ -17,7 +16,17 @@ async function apiUpload(url, file) {
   const form = new FormData();
   form.append("file", file);
   // No Content-Type header here: the browser sets the right one for a file upload.
-  const response = await fetch(url, { method: "POST", body: form });
+  return send(url, { method: "POST", body: form });
+}
+
+// Does the actual request. If the server cannot be reached at all, say so clearly.
+async function send(url, options) {
+  let response;
+  try {
+    response = await fetch(url, options);
+  } catch (err) {
+    throw new Error("Cannot reach the server. Check your connection and try again.");
+  }
   return readResponse(response);
 }
 

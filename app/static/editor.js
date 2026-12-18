@@ -14,6 +14,18 @@ let quill = null;
 let savedTitle = "";   // the title the server has, so we can undo a bad rename
 let saveTimer = null;  // the countdown to the next autosave
 let changeCount = 0;   // goes up on every edit; tells us if more edits arrived during a save
+let contentStatus = "Saved"; // the status of the text: "Saved", "Saving..." or "Not saved"
+
+// Shows the save status next to the title. "Not saved" is shown in red.
+function showStatus(text) {
+  saveStatus.textContent = text;
+  saveStatus.classList.toggle("error", text === "Not saved");
+}
+
+function setContentStatus(text) {
+  contentStatus = text;
+  showStatus(text);
+}
 
 function showError(message) {
   errorBox.textContent = message;
@@ -27,6 +39,12 @@ function clearError() {
 // ---------- loading ----------
 
 async function loadDocument() {
+  // An address like /documents/abc cannot be a document.
+  if (!/^\d+$/.test(docId)) {
+    showError("Document not found");
+    return;
+  }
+
   let doc;
   try {
     doc = await api("GET", "/api/documents/" + docId);
@@ -77,7 +95,7 @@ async function loadDocument() {
 
 function scheduleSave() {
   changeCount += 1;
-  saveStatus.textContent = "Saving...";
+  setContentStatus("Saving...");
   clearTimeout(saveTimer); // restart the countdown on every keystroke
   saveTimer = setTimeout(saveContent, AUTOSAVE_DELAY_MS);
 }
@@ -89,12 +107,13 @@ async function saveContent() {
     await api("PUT", "/api/documents/" + docId + "/content", { content: quill.root.innerHTML });
     // Only say "Saved" if the user did not type again while we were saving.
     if (changeCount === countWhenSaveStarted) {
-      saveStatus.textContent = "Saved";
+      setContentStatus("Saved");
     }
     clearError();
   } catch (err) {
-    saveStatus.textContent = "Not saved";
-    showError("Could not save: " + err.message);
+    // The next edit will try again.
+    setContentStatus("Not saved");
+    showError("Could not save: " + err.message + " Your next change will try again.");
   }
 }
 
@@ -119,21 +138,18 @@ titleInput.addEventListener("change", async () => {
   if (titleInput.value === savedTitle) {
     return;
   }
-  saveStatus.textContent = "Saving...";
+  showStatus("Saving...");
   try {
     const doc = await api("PATCH", "/api/documents/" + docId, { title: titleInput.value });
     savedTitle = doc.title;
     titleInput.value = doc.title;
     document.title = doc.title + " - Collab Docs";
     clearError();
-    if (saveTimer === null) {
-      saveStatus.textContent = "Saved";
-    }
   } catch (err) {
     titleInput.value = savedTitle; // put the old title back
-    saveStatus.textContent = saveTimer === null ? "Saved" : "Saving...";
     showError("Could not rename: " + err.message);
   }
+  showStatus(contentStatus); // go back to showing the status of the text
 });
 
 setupTopbar();

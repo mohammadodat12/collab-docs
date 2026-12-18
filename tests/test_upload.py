@@ -103,6 +103,15 @@ def test_upload_binary_data_with_txt_name_is_rejected(login):
     assert "UTF-8" in response.json()["detail"]
 
 
+def test_upload_empty_file_is_rejected(login):
+    alice = login("alice")
+    for filename in ["empty.txt", "empty.md"]:
+        response = upload(alice, filename, b"")
+        assert response.status_code == 400
+        assert response.json()["detail"] == "The file is empty."
+    assert alice.get("/api/documents").json()["owned"] == []
+
+
 def test_upload_without_a_file_is_rejected(login):
     alice = login("alice")
     assert alice.post("/api/documents/upload").status_code == 422

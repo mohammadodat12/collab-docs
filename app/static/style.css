@@ -61,6 +61,8 @@ button.secondary:hover { background: #d1d5db; }
 
 .error { color: #b91c1c; }
 
+#save-status.error { font-weight: 600; }
+
 .muted {
   color: #6b7280;
   font-size: 14px;

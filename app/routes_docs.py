@@ -91,6 +91,8 @@ def upload_document(file: UploadFile, db: Session = Depends(get_db), user: User 
     data = file.file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="File is too large. The maximum size is 1 MB.")
+    if len(data) == 0:
+        raise HTTPException(status_code=400, detail="The file is empty.")
 
     doc = Document(
         title=title_from_filename(filename),
