@@ -16,7 +16,15 @@
   </header>
 
   <main class="card">
-    <p>Documents will appear here in Phase 2.</p>
+    <form id="create-form" class="row">
+      <input id="new-title" type="text" placeholder="Title of the new document" maxlength="200">
+      <button type="submit">New document</button>
+    </form>
+    <p id="error" class="error" hidden></p>
+
+    <h2>My documents</h2>
+    <ul id="owned-list" class="doc-list"></ul>
+    <p id="owned-empty" class="muted" hidden>You have no documents yet. Create one above.</p>
   </main>
 
   <script src="/static/common.js"></script>

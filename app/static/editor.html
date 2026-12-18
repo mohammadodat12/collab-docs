@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collab Docs</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/">&larr; Documents</a>
+    <span>
+      Logged in as <strong id="current-user">...</strong>
+      <button id="logout-button" class="secondary">Log out</button>
+    </span>
+  </header>
+
+  <main class="card">
+    <p id="error" class="error" hidden></p>
+
+    <div id="document-area" hidden>
+      <div class="row">
+        <input id="title" type="text" maxlength="200" aria-label="Document title">
+        <span id="save-status" class="muted">Saved</span>
+      </div>
+      <div id="editor"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+  <script src="/static/common.js"></script>
+  <script src="/static/editor.js"></script>
+</body>
+</html>

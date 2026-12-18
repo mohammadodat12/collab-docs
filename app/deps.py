@@ -3,7 +3,7 @@ from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
-from app.models import User
+from app.models import Document, User
 
 
 def get_db():
@@ -23,3 +23,24 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
         request.session.clear()
         raise HTTPException(status_code=401, detail="Not logged in")
     return user
+
+
+def can_access(doc: Document, user: User) -> bool:
+    """Can this user open and edit this document? For now: only the owner."""
+    return doc.owner_id == user.id
+
+
+def get_document_for_user(doc_id: int, db: Session, user: User) -> Document:
+    """Load a document. 404 if it does not exist, 403 if the user has no access."""
+    doc = db.get(Document, doc_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+    if not can_access(doc, user):
+        raise HTTPException(status_code=403, detail="You do not have access to this document")
+    return doc
+
+
+def require_owner(doc: Document, user: User) -> None:
+    """403 unless the user owns the document. Used for rename and delete."""
+    if doc.owner_id != user.id:
+        raise HTTPException(status_code=403, detail="Only the owner can do this")

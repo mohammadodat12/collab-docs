@@ -1,4 +1,5 @@
-// Small helper used by every page.
+// Small helpers used by every page.
+
 // Calls the backend with JSON and returns the parsed answer.
 // If the server answers with an error, it throws an Error with the server's message.
 async function api(method, url, body) {
@@ -23,4 +24,16 @@ async function api(method, url, body) {
     throw new Error(message);
   }
   return data;
+}
+
+// Shows the logged-in user in the top bar and wires up the "Log out" button.
+// Returns the user, so pages can use it.
+async function setupTopbar() {
+  const user = await api("GET", "/api/me");
+  document.getElementById("current-user").textContent = user.username;
+  document.getElementById("logout-button").addEventListener("click", async () => {
+    await api("POST", "/api/logout");
+    window.location.href = "/login";
+  });
+  return user;
 }

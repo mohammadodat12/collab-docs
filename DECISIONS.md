@@ -26,3 +26,22 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — AI: dependency versions are pinned in `requirements.txt` to the versions installed on 2026-12-19. All dependencies for later phases (nh3, markdown, python-multipart, psycopg2-binary, pytest, httpx) were installed now in one step.
 - 2026-12-19 — AI: could not delete the empty Desktop folder `C:\Users\mohmm\OneDrive\Desktop\collab-docs` (Windows answered "insufficient access rights", twice). It is empty and has to be deleted by hand.
 - 2026-12-19 — AI tested Phase 1 by hand with curl: user list, 401 without login, redirect from `/` to `/login`, 404 for unknown user, login, `/api/me`, logout, and a forged cookie being rejected with 401. All behaved as expected. No automated tests yet (planned for Phases 3 and 4).
+
+## Phase 2 (documents: create, list, rename, edit, autosave)
+
+- 2026-12-19 — Me: said "continue" after Phase 1. No changes requested. The per-page JS file split from Phase 1 was not objected to.
+- 2026-12-19 — AI: the HTML sanitizer (`app/sanitize.py`) was built in Phase 2 instead of Phase 5, because Phase 2 is the first time content is stored and it should never be stored unsanitized.
+- 2026-12-19 — AI: sanitizer is an allowlist of tags (`p, br, strong, b, em, i, u, h1, h2, h3, ol, ul, li`), plus the `data-list` attribute and `ql-indent-N` classes on `li`, because Quill 2 uses those to mark bullet/numbered/nested list items. Everything else is stripped.
+- 2026-12-19 — AI: the editor saves `quill.root.innerHTML`. Quill's `getSemanticHTML()` was not used because, as far as the AI knows, in Quill 2.0.x it turns normal spaces into `&nbsp;`. This was not re-verified.
+- 2026-12-19 — AI: Quill 2.0.3 is loaded from the jsDelivr CDN. Both CDN URLs were checked and returned 200.
+- 2026-12-19 — AI: autosave waits 1 second after the last keystroke, then sends the whole document (`PUT /api/documents/{id}/content`). Status shows "Saving..." from the first keystroke and "Saved" after the server confirms. If the page is closed during the 1-second wait, a `keepalive` request sends the save.
+- 2026-12-19 — AI: saving always overwrites the stored content. Last save wins, no conflict handling (as instructed by me before Phase 1).
+- 2026-12-19 — AI: rename is done by editing the title box in the editor (saved on Enter or when clicking away). An empty title is rejected by the server with 400 and the old title is put back.
+- 2026-12-19 — AI: title rules are trimmed, not empty, max 200 characters. Checked by hand in `clean_title` and returned as 400 with a plain message, instead of using pydantic validation, whose 422 error format is harder to show to a user.
+- 2026-12-19 — AI: owner-only delete was built in this phase with a browser `confirm()` prompt.
+- 2026-12-19 — AI: access check functions (`can_access`, `get_document_for_user`, `require_owner`) were added to `deps.py` now. In Phase 2 only the owner has access; Phase 3 extends `can_access` to shared users.
+- 2026-12-19 — AI: SQLite returns timestamps without a timezone. `document_to_dict` adds UTC back so the browser shows the correct local time.
+- 2026-12-19 — AI tested the API by hand with curl as alice and bob: create, empty title (400), save with a `<script>` tag (stripped), get, rename, list, bob getting 403 on get/save/rename/delete, missing document (404), delete. All as expected.
+- 2026-12-19 — AI tried to test the pages in Chrome through a browser extension; I (the author) declined to install it. Instead the AI ran Quill 2.0.3 in headless Edge on a throwaway test page (not in the repo): built a document with headings, bold, italic, underline, bullet, nested bullet and numbered lists, passed Quill's HTML through the real sanitizer, loaded the result back into Quill, and compared. All formatting survived.
+- 2026-12-19 — Bug found by that test, NOT fixed: two or more spaces in a row become one space after reload, because Quill collapses whitespace when it converts HTML back into editor content. Recorded as a known limitation.
+- 2026-12-19 — Not tested: the actual app pages (`index.html`, `editor.html`, their JS) have not been opened in a real browser by the AI. They need a manual click-through by me.

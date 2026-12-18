@@ -60,3 +60,71 @@ button.secondary:hover { background: #d1d5db; }
 .user-buttons button { text-transform: capitalize; }
 
 .error { color: #b91c1c; }
+
+.muted {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+a { color: #2563eb; }
+
+h2 {
+  margin-top: 28px;
+  font-size: 18px;
+}
+
+/* a line of things side by side: the first one stretches */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.row input[type="text"] { flex: 1; }
+
+input[type="text"] {
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+#title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#save-status {
+  min-width: 70px;
+  text-align: right;
+}
+
+button.danger {
+  padding: 4px 10px;
+  font-size: 13px;
+  background: #dc2626;
+}
+
+button.danger:hover { background: #b91c1c; }
+
+.doc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.doc-list li a { flex: 1; }
+
+#editor {
+  min-height: 400px;
+  font-size: 16px;
+}

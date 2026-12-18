@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import routes_auth
+from app import routes_auth, routes_docs
 from app.database import Base, SessionLocal, engine
 from app.seed import seed_users
 
@@ -34,6 +34,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Collab Docs", lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax")
 app.include_router(routes_auth.router)
+app.include_router(routes_docs.router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
@@ -47,3 +48,12 @@ def index_page(request: Request):
     if "user_id" not in request.session:
         return RedirectResponse("/login")
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/documents/{doc_id}")
+def editor_page(doc_id: int, request: Request):
+    # This only serves the page. The page then asks the API for the document,
+    # and the API is where access is checked.
+    if "user_id" not in request.session:
+        return RedirectResponse("/login")
+    return FileResponse(STATIC_DIR / "editor.html")
