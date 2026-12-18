@@ -119,3 +119,4 @@ A factual, dated log of design choices, bugs, and changes requested by me (the a
 - 2026-12-19 — AI created the source zip with `git archive` from the final commit, so it contains only tracked files (no `.venv`, SQLite file, caches, `.env.local` or `.neon`).
 - 2026-12-19 — Still open, for me to do: confirm the `<CONFIRM>` rows in `SUBMISSION.md` by hand in a browser, add the AI workflow note and the video, push the final commit, upload the zip to Google Drive.
 - 2026-12-19 — Me: I did the manual browser checks marked `<CONFIRM>` in `SUBMISSION.md` (autosave status, formatting after reload, upload, sharing) and told the AI they all passed. The AI removed the markers on my word; it did not see the checks. The source zip was rebuilt afterwards.
+- 2026-12-19 — Me: recorded the walkthrough video and gave the AI the link. It was added to `SUBMISSION.md` and the source zip was rebuilt.

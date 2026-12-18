@@ -13,7 +13,7 @@
 | Design notes            | `ARCHITECTURE.md`                                            |
 | Decision log            | `DECISIONS.md`                                               |
 | AI workflow note        | `AI_WORKFLOW.md`                                             |
-| Video walkthrough       | `<TO ADD>`                                                   |
+| Video walkthrough       | https://www.loom.com/share/caf3e2d3d26f40a4a0d117f8dcc018ba |
 
 Seeded users: `alice`, `bob`, `carol` (no passwords).
 
